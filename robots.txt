@@ -1,0 +1,56 @@
+# Auttonotech Infrastructure Division — Website
+
+A single page, static corporate website for the Auttonotech Infrastructure Division.
+No build step, no framework, no database. It is plain HTML, CSS and JavaScript, so it
+runs on any web host that can serve files.
+
+## What is in this repo
+
+```
+auttonotech-infra/
+├── index.html              The entire website (HTML + CSS + JS in one file)
+├── assets/
+│   ├── logo-white.png      Logo with white wordmark (used on the dark site)
+│   ├── logo-dark.png       Logo with the original black wordmark (for light backgrounds)
+│   ├── favicon.ico         Browser tab icon
+│   ├── favicon-32.png      Browser tab icon (PNG)
+│   ├── favicon-180.png     Apple touch icon (home screen)
+│   └── og-image.png        Social sharing preview image
+├── robots.txt
+├── README.md
+└── DEPLOY-HOSTINGER.md     Step by step guide to publish on Hostinger
+```
+
+## Preview it on your computer
+
+Option 1, the quick way: double click `index.html`. It opens in your browser.
+
+Option 2, the correct way (so the logo and favicon load exactly as they will online):
+open a terminal in this folder and run a tiny local server.
+
+```bash
+# Python 3 (already installed on most machines)
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000` in your browser.
+
+## How to make edits later
+
+Everything visible on the page lives inside `index.html`.
+
+- Text changes (name, phone, services, regions): search for the words in `index.html` and edit them directly.
+- Brand colour: at the top of the file, in the `:root` block, the cyan is set once as
+  `--amber:#27aae1`. Change that single value and the whole site updates.
+- Logo: replace the files in `assets/` with the same file names and the site picks them up.
+
+## Going live
+
+See `DEPLOY-HOSTINGER.md`. It covers both the simple upload method and the Git method,
+plus connecting your domain and switching on the free SSL certificate.
+
+## A note on the logo
+
+The logo files are raster (PNG). They are sharp at the sizes used on this site. If you
+ever need the logo for large print or signage, get the original vector file (SVG, AI or
+EPS) from whoever designed it and keep that as your master.

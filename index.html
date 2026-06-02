@@ -1,0 +1,189 @@
+# Publishing the Website on Hostinger
+
+This guide takes you from "I have the files" to "the website is live on my domain".
+You already have a domain and hosting on Hostinger, so we will focus on getting the
+files onto the server and turning on HTTPS.
+
+There are two methods below. Pick one.
+
+- Method A (File Manager upload): easiest, no extra tools, recommended if you just want it live.
+- Method B (Git deployment): connect your GitHub repo so the site updates when you push code.
+
+Read the short "Before you start" section first, it applies to both.
+
+---
+
+## Before you start
+
+1. The web server serves whatever sits inside a folder called `public_html`.
+   When someone visits your domain, the server looks for `public_html/index.html` first.
+2. So your goal is simply: get `index.html` and the `assets` folder sitting directly
+   inside `public_html`. Not inside a sub folder. Directly inside.
+3. Use the file `auttonotech-infra-deploy.zip` for uploading. Its contents are already
+   arranged correctly (index.html and assets are at the top of the zip), so it extracts
+   straight into `public_html` with no extra moving around.
+
+---
+
+## Method A: Upload with File Manager (recommended)
+
+### Step 1. Log in
+Go to `https://hpanel.hostinger.com` and sign in.
+
+### Step 2. Open your website dashboard
+On the top menu click **Websites**. Find your domain in the list and click **Manage**
+next to it.
+
+If your domain is not in the list yet:
+- Click **Add Website**, choose **Custom PHP/HTML Website** (not WordPress), and select
+  your domain. Then continue to the dashboard.
+
+### Step 3. Open File Manager
+In the website dashboard, open **Files**, then **File Manager**.
+(You can also reach it from the left sidebar under Files.)
+
+### Step 4. Go into public_html
+In File Manager, double click the **public_html** folder to open it.
+
+### Step 5. Clear the placeholder
+Hostinger usually puts a default file in there, often `index.html` or `default.php`,
+that shows a "website coming soon" page. Select those default files and delete them so
+they do not override your site. If you see a folder called `.well-known`, leave it alone.
+
+### Step 6. Upload the zip
+Click the **Upload** icon in the top right of File Manager. Choose **File**, then select
+`auttonotech-infra-deploy.zip` from your computer and confirm. Wait for it to finish.
+
+### Step 7. Extract it
+Right click the uploaded `auttonotech-infra-deploy.zip` and choose **Extract**.
+Extract it into the current folder (`public_html`).
+
+### Step 8. Check the layout
+After extracting you should see, directly inside `public_html`:
+- `index.html`
+- an `assets` folder
+- `robots.txt`
+
+If instead everything landed inside a sub folder (for example
+`public_html/auttonotech-infra/index.html`), open that sub folder, select all the files,
+and move them up one level so they sit directly in `public_html`. The site will not load
+correctly until `index.html` is directly inside `public_html`.
+
+### Step 9. Delete the zip
+Delete `auttonotech-infra-deploy.zip` from the server, you do not need it anymore.
+
+### Step 10. Visit your domain
+Open your domain in a browser. The site should appear. If you see the old placeholder,
+clear your browser cache or try a private/incognito window.
+
+Now jump to the **Turn on HTTPS** section below.
+
+---
+
+## Method B: Deploy from a GitHub repository
+
+Use this if you want to keep the code in GitHub and have Hostinger pull it.
+Note: Git deployment is available on Hostinger Premium and Business plans.
+
+### Step 1. Put the code on GitHub
+See the section **Saving this in a Git repository** at the end of this file for the exact
+commands. The important rule: `index.html` and the `assets` folder must be at the **root**
+of the repository, not inside a sub folder.
+
+### Step 2. Open the Git tool in hPanel
+In hPanel, open **Advanced**, then **Git**. (On some accounts it is under
+Websites, Manage, Advanced, GIT.)
+
+### Step 3. Create the repository link
+- Select your domain from the dropdown.
+- Click **Create new repository**.
+- Repository URL: paste your repo address. For a public repo use the HTTPS form, for
+  example `https://github.com/yourname/auttonotech-infra.git`.
+- Branch: `main` (or `master`, whichever your repo uses).
+- Directory: leave it blank to deploy into `public_html`. (Type a subfolder name only if
+  you want it on a subdomain.)
+- Click **Create**.
+
+### Step 4. Private repo only
+If your repository is private, Hostinger shows a **deploy key**. Copy it, go to your
+GitHub repo, open **Settings, Deploy keys, Add deploy key**, paste it, and save. Then
+return to hPanel.
+
+### Step 5. Deploy
+Click **Deploy**. Hostinger fetches your branch and copies the files into `public_html`.
+
+### Step 6. Optional auto deploy
+To make the site update automatically every time you push to GitHub, enable
+**Auto deployment** (also called Continuous Deployment) in the Git tool. Hostinger gives
+you a webhook URL. Add it in GitHub under **Settings, Webhooks, Add webhook**, paste the
+URL, set content type to `application/json`, and save.
+
+Now continue to the next section.
+
+---
+
+## Turn on HTTPS (the padlock)
+
+1. In hPanel open **Security**, then **SSL**.
+2. Hostinger installs a free SSL certificate automatically for domains hosted with them.
+   If it shows as not active, click **Install** or **Activate** for your domain and wait a
+   few minutes.
+3. Once SSL is active, turn on **Force HTTPS** so visitors are always sent to the secure
+   `https://` version.
+
+Your site is now live and secure.
+
+---
+
+## If the domain does not load
+
+- If your domain was registered with Hostinger and your hosting is also Hostinger, it is
+  usually connected automatically. Check **Domains** in hPanel to confirm it points to
+  this hosting plan.
+- DNS changes can take a little time to spread across the internet (usually minutes,
+  sometimes a few hours). If you just connected the domain, give it some time.
+- Make sure `index.html` is spelled exactly like that and sits directly inside
+  `public_html`.
+
+---
+
+## Updating the site after it is live
+
+Method A: edit `index.html` locally, then in File Manager open `public_html`, upload the
+new `index.html` (and any changed assets), and confirm the overwrite.
+
+Method B: edit locally, commit, and push to GitHub. If auto deploy is on, it updates by
+itself. If not, open the Git tool in hPanel and click **Redeploy**.
+
+---
+
+## Saving this in a Git repository
+
+If you have never used Git, install it from `https://git-scm.com`, then run these commands
+inside the project folder (the folder that contains `index.html`).
+
+```bash
+git init
+git add .
+git commit -m "Auttonotech Infrastructure website, first version"
+```
+
+Create an empty repository on GitHub (do not add a README there, your folder already has
+one), then connect and push:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/YOURNAME/auttonotech-infra.git
+git push -u origin main
+```
+
+After that, the everyday cycle is just:
+
+```bash
+git add .
+git commit -m "describe what you changed"
+git push
+```
+
+Reminder for Method B: keep `index.html` and `assets/` at the root of the repository so
+Hostinger deploys them straight into `public_html`.
